@@ -46,8 +46,8 @@ const Login = ()=> {
     }
 
     return (
-        <div className="min-h-screen bg-[#f4f4f0] flex items-center justify-center px-4 font-['Sora',sans-serif]">
-            <div className="bg-white border border-[#e2e2de] rounded-2xl p-10 w-full max-w-md shadow-sm">
+        <div className="min-h-[100dvh] bg-[#f4f4f0] flex items-center justify-center px-4 py-8 font-['Sora',sans-serif]">
+            <div className="bg-white border border-[#e2e2de] rounded-2xl p-6 sm:p-10 w-full max-w-md shadow-sm">
 
                 {/* Logo */}
                 <div className="flex items-center justify-center gap-2 mb-8">
@@ -149,9 +149,10 @@ const Login = ()=> {
 
                     <button
                         type="submit"
-                        className="w-full py-2.5 bg-[#20808D] cursor-pointer hover:bg-[#1a6e79] active:scale-[0.98] text-white text-sm font-semibold rounded-xl transition"
+                        disabled={submit && loading}
+                        className="w-full py-2.5 bg-[#20808D] cursor-pointer hover:bg-[#1a6e79] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] text-white text-sm font-semibold rounded-xl transition"
                     >
-                    {loading? "signing in..." : "Sign in"}
+                    {submit && loading ? "Signing in..." : "Sign in"}
                     </button>
                 </form>
 

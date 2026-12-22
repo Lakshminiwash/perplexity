@@ -8,15 +8,7 @@ import cors from "cors";
 import chatRouter from "./router/chatRoutes.js";
 import cron from "node-cron"
 import axios from "axios"
-
-
-const corsOptions = {
-    origin:"https://perplexity-liart.vercel.app",
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    optionsSuccessStatus: 200
-}
+import { corsOptions } from "./config/cors.js";
 
 
 // app.use(express.static("./public"))

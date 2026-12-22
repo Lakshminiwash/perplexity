@@ -1,10 +1,11 @@
 import { io } from "socket.io-client";
+import { API_BASE_URL } from "../../../config/api";
 
 let socket;
 
 export const initializeSocketConnection = () => {
     if (!socket) {
-        socket = io("https://perplexity-8us9.onrender.com/", {
+        socket = io(API_BASE_URL, {
             withCredentials: true,
             transports: ["websocket", "polling"],
             reconnection: true,

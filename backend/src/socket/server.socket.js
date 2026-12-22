@@ -1,11 +1,18 @@
 import { Server } from "socket.io";
+import { isAllowedOrigin } from "../config/cors.js";
 
 let io;
 
 export function initSocket(httpServer) {
     io = new Server(httpServer,{
         cors:{
-            origin:"https://perplexity-liart.vercel.app",
+            origin: (origin, callback) => {
+                if (isAllowedOrigin(origin)) {
+                    callback(null, true);
+                } else {
+                    callback(new Error(`Socket.IO CORS blocked for origin: ${origin}`));
+                }
+            },
             credentials:true
         }
     })

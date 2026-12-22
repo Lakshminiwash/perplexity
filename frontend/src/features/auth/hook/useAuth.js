@@ -10,7 +10,8 @@ export function useAuth() {
             dispatch(setLoading(true))
             dispatch(setError(null))
             dispatch(setValidationError([]))
-            await register({ email, password, username })
+            const data = await register({ email, password, username })
+            dispatch(setUser(data.user))
         } catch (error) {
             dispatch(setError(error || "registration failed"))
             dispatch(setValidationError(error?.errors || error.response?.data?.message || []))
